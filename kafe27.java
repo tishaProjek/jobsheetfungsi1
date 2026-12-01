@@ -34,22 +34,6 @@ public class kafe27 {
         return hargaTotal;
 
     }
-    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
-        double diskon = 0;
-        if (kodePromo.equalsIgnoreCase("DISKON50")) {
-            diskon = total * 50 / 100;
-        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
-            diskon = total * 30 / 100;
-        } else {
-            System.out.println("Kode promo tidak valid");
-        }
-
-        if (isMember) {
-            diskon = diskon + (total * 10 / 100);
-        }
-
-        return (int) diskon;
-    }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -83,6 +67,22 @@ public class kafe27 {
         System.out.println("Total diskon: Rp" + totalDiskon);
         System.out.println("Total yang harus dibayar: Rp" + totalBayar);
 
+    }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        double diskon = 0;
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskon = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo tidak valid");
+        }
+
+        if (isMember) {
+            diskon = diskon + (total * 10 / 100);
+        }
+
+        return (int) diskon;
     }
 
     
