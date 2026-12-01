@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class kafe27 {
 
     public static int jumlahMenu() {
@@ -24,8 +26,19 @@ public class kafe27 {
     }
 
     public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        System.out.print("Masukkan nama pelanggan: ");
+        String namaPelanggan = sc.nextLine();
 
-        menu("udin", true, 12);
+        System.out.print("Apakah member? (y/n): ");
+        String jawab = sc.next();
+        boolean isMember = jawab.equalsIgnoreCase("y");
+
+        System.out.print("Masukkan jam kunjungan : ");
+        int jamKunjung = sc.nextInt();
+
+        menu(namaPelanggan, isMember, jamKunjung);
+        
         int total = jumlahMenu();
         System.out.println("total menu yang tersedia: " + total);
     }
