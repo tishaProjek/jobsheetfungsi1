@@ -6,39 +6,45 @@ public class RekapLaundry27 {
 
     public static void main(String[] args) {
 
-        String[] layanan = {"cuci kering", "cuci setrika", "setrika saja", "express"};
-        int[] harga = {6000, 8000, 5000, 12000};
+        int n, m;
 
-        int[][] data = new int[4][6];
+        System.out.print("jumlah layanan: ");
+        n = input.nextInt();
+
+        System.out.print("jumlah hari: ");
+        m = input.nextInt();
+
+        String[] layanan = new String[n];
+        int[] harga = new int[n];
+        int[][] data = new int[n][m];
+        for (int i = 0; i < n; i++) {
+            System.out.print("nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = input.next();
+
+            System.out.print("harga per kg: ");
+            harga[i] = input.nextInt();
+        }
 
         inputData(data);
         tampilData(data, layanan, harga);
 
-        
-        System.out.println("total per layanan");
-        for (int i = 0; i < layanan.length; i++) {
+        System.out.println("total berat");
+        for (int i = 0; i < n; i++) {
             System.out.println(layanan[i] + " : "
                     + totalPerLayanan(data, i) + " kg");
         }
-
-       
         tampilLayananTerbesar(data, layanan);
 
-        
         int hari = hariTersibuk(data);
-        String[] namaHari = {"senin", "selasa", "rabu", "kamis", "jumat", "sabtu"};
+        System.out.println("hari tersibuk: Hari ke-" + (hari + 1));
 
-        System.out.println("hari tersibuk: " + namaHari[hari]);
-
-        
         tampilPendapatan(data, layanan, harga);
-
         input.close();
     }
 
     static void inputData(int[][] data) {
         for (int i = 0; i < data.length; i++) {
-            System.out.println("layanan ke-" + (i + 1));
+            System.out.println("\n" + "layanan ke-" + (i + 1));
 
             for (int j = 0; j < data[i].length; j++) {
                 System.out.print("hari ke-" + (j + 1) + ": ");
@@ -49,16 +55,22 @@ public class RekapLaundry27 {
 
     static void tampilData(int[][] data, String[] layanan, int[] harga) {
         System.out.println("rekap laundry");
-        System.out.println("Layanan\t\tHarga\tSenin\tSelasa\tRabu\tKamis\tJumat\tSabtu");
+
+        System.out.print("layanan\tHarga\t");
+
+        for (int j = 0; j < data[0].length; j++) {
+            System.out.print("Hari-" + (j + 1) + "\t");
+        }
+
+        System.out.println();
 
         for (int i = 0; i < data.length; i++) {
-            System.out.print(layanan[i] + "\tRp" + harga[i] + "\t");
+            System.out.print(layanan[i] + "\t" + harga[i] + "\t");
 
             for (int j = 0; j < data[i].length; j++) {
                 System.out.print(data[i][j] + "\t");
             }
-
-            System.out.println();
+        System.out.println();
         }
     }
 
@@ -68,8 +80,7 @@ public class RekapLaundry27 {
         for (int j = 0; j < data[idxLayanan].length; j++) {
             total += data[idxLayanan][j];
         }
-
-        return total;
+ return total;
     }
 
     static void tampilLayananTerbesar(int[][] data, String[] layanan) {
@@ -78,8 +89,7 @@ public class RekapLaundry27 {
         for (int i = 1; i < data.length; i++) {
             if (totalPerLayanan(data, i) > totalPerLayanan(data, terbesar)) {
                 terbesar = i;
-            }
-        }
+            }}
 
         System.out.println("layanan terberat: " + layanan[terbesar]);
         System.out.println("total: " + totalPerLayanan(data, terbesar) + " kg");
@@ -99,8 +109,7 @@ public class RekapLaundry27 {
             if (total > terbesar) {
                 terbesar = total;
                 indeksHari = j;
-            }
-        }
+            }}
 
         return indeksHari;
     }
@@ -113,10 +122,9 @@ public class RekapLaundry27 {
         for (int i = 0; i < layanan.length; i++) {
             int pendapatan = totalPerLayanan(data, i) * harga[i];
 
-            System.out.println(layanan[i] + ": Rp" + pendapatan);
+            System.out.println(layanan[i] + " : Rp" + pendapatan);
 
-            totalPendapatan += pendapatan;
-        }
+            totalPendapatan += pendapatan; }
 
         System.out.println("total pendapatan: Rp" + totalPendapatan);
     }
